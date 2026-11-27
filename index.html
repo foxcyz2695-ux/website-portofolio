@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can Bui | Creative Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#F4F3EF;
+  --dark:#171A15;
+  --lime:#C5F36B;
+  --text:#171717;
+  --muted:#77766F;
+  --line:#DCDAD2;
+  --white:#FFFFFF;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.container {
+  width:84%;
+  max-width:1250px;
+  margin:auto;
+}
+
+header {
+  height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+
+.logo {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:-2px;
+}
+
+.logo span {
+  color:#82B52E;
+}
+
+.nav-links {
+  display:flex;
+  gap:28px;
+}
+
+.nav-links a {
+  font-size:13px;
+  color:#555;
+}
+
+.nav-links a:hover {
+  color:#82B52E;
+}
+
+.menu-btn {
+  display:none;
+  border:0;
+  background:none;
+  font-size:25px;
+  cursor:pointer;
+}
+
+.hero {
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  padding:90px 0;
+}
+
+.eyebrow,.section-label {
+  color:#739D2C;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(55px,9vw,112px);
+  line-height:.98;
+  letter-spacing:-7px;
+  margin-bottom:28px;
+}
+
+.hero h1 span {
+  color:#85B832;
+}
+
+.hero-desc {
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.8;
+  max-width:530px;
+}
+
+.hero-bottom {
+  margin-top:40px;
+  display:flex;
+  gap:20px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.primary-btn {
+  display:inline-block;
+  background:var(--dark);
+  color:white;
+  padding:15px 25px;
+  border-radius:4px;
+  font-size:13px;
+}
+
+.primary-btn:hover {
+  background:#6C9528;
+}
+
+.secondary-btn {
+  font-size:13px;
+  text-decoration:underline;
+  text-underline-offset:5px;
+}
+
+.section {
+  padding:100px 0;
+  border-top:1px solid var(--line);
+  scroll-margin-top:20px;
+}
+
+.section-title {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(36px,5vw,58px);
+  letter-spacing:-2px;
+  line-height:1.1;
+  margin-bottom:25px;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+}
+
+.about-text {
+  color:var(--muted);
+  line-height:1.9;
+  font-size:15px;
+}
+
+.about-info {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  margin-top:35px;
+}
+
+.info-item {
+  border-top:1px solid var(--line);
+  padding-top:15px;
+}
+
+.info-item small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:7px;
+}
+
+.info-item strong {
+  font-size:14px;
+}
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:40px;
+}
+
+.skill-card {
+  background:white;
+  padding:28px 20px;
+  border:1px solid var(--line);
+  min-height:140px;
+  transition:.25s;
+}
+
+.skill-card:hover {
+  background:var(--lime);
+  transform:translateY(-5px);
+}
+
+.skill-number {
+  color:#7BAE29;
+  font-size:11px;
+  margin-bottom:25px;
+}
+
+.skill-card h3 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:19px;
+}
+
+.skill-card p {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.tools {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:25px;
+}
+
+.tool {
+  padding:10px 17px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  font-size:12px;
+}
+
+.works-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.works-heading p {
+  color:var(--muted);
+  font-size:13px;
+  max-width:350px;
+  line-height:1.7;
+}
+
+.works-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:28px;
+  margin-top:40px;
+}
+
+.work-card {
+  background:white;
+  border:1px solid var(--line);
+  overflow:hidden;
+  transition:.3s;
+}
+
+.work-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 15px 35px #00000010;
+}
+
+.work-art {
+  height:300px;
+  background:#E8E6DE;
+  overflow:hidden;
+}
+
+.work-art img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+  background:#E8E6DE;
+  transition:.4s;
+}
+
+.work-card:hover .work-art img {
+  transform:scale(1.04);
+}
+
+.work-info {
+  padding:22px;
+}
+
+.work-info h3 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:20px;
+}
+
+.work-info p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:7px;
+}
+
+.experience-box {
+  background:var(--dark);
+  color:white;
+  padding:40px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  margin-top:35px;
+}
+
+.experience-box h3 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.experience-box p {
+  color:#B6B9B0;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.experience-tag {
+  display:inline-block;
+  background:var(--lime);
+  color:var(--dark);
+  padding:7px 12px;
+  font-size:11px;
+  margin-bottom:15px;
+}
+
+.contact-section {
+  background:var(--lime);
+  padding:90px 0;
+}
+
+.contact-section .section-label {
+  color:#526E25;
+}
+
+.contact-section h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(45px,7vw,80px);
+  line-height:1;
+  letter-spacing:-5px;
+  max-width:700px;
+  margin-bottom:25px;
+}
+
+.contact-section p {
+  color:#43552D;
+  margin-bottom:30px;
+  max-width:450px;
+  line-height:1.8;
+}
+
+.contact-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.contact-links a {
+  background:var(--dark);
+  color:white;
+  padding:14px 20px;
+  font-size:13px;
+  border-radius:3px;
+}
+
+.contact-links a:hover {
+  background:white;
+  color:var(--dark);
+}
+
+footer {
+  background:var(--dark);
+  color:#aaa;
+  padding:30px 0;
+  font-size:12px;
+}
+
+.footer-content {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-content strong {
+  color:white;
+}
+
+@media(max-width:800px) {
+  .container {
+    width:90%;
+  }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:82px;
+    left:0;
+    right:0;
+    background:var(--bg);
+    padding:25px 5%;
+    flex-direction:column;
+    border-bottom:1px solid var(--line);
+    z-index:5;
+  }
+
+  .nav-links.show {
+    display:flex;
+  }
+
+  .menu-btn {
+    display:block;
+  }
+
+  .hero h1 {
+    letter-spacing:-4px;
+  }
+
+  .about-grid {
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .skills-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .works-grid {
+    grid-template-columns:1fr;
+  }
+
+  .experience-box {
+    grid-template-columns:1fr;
+    padding:28px;
+  }
+
+  .work-art {
+    height:260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+  <a href="#home" class="logo">CAN<span>.</span></a>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#works" onclick="closeMenu()">Works</a>
+    <a href="#experience" onclick="closeMenu()">Experience</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero container" id="home">
+  <div>
+    <div class="eyebrow">PERSONAL PORTFOLIO — 2026</div>
+
+    <h1>Hello, I'm<br><span>Can Bui.</span></h1>
+
+    <p class="hero-desc">
+      Graphic Designer & Visual Creative.
+      Saya adalah pelajar DKV yang tertarik pada desain grafis
+      dan senang mengembangkan ide menjadi karya visual.
+    </p>
+
+    <div class="hero-bottom">
+      <a href="#works" class="primary-btn">Explore My Works ↗</a>
+      <a href="#about" class="secondary-btn">More About Me</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-label">01 / ABOUT ME</div>
+
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title">Design is how<br>I express ideas.</h2>
+      </div>
+
+      <div>
+        <p class="about-text">
+          Saya adalah siswa kelas XII jurusan Desain Komunikasi
+          Visual (DKV) di SMK Asoka Singkawang. Saya memiliki
+          minat di bidang desain grafis dan visual kreatif.
+          Saya telah mempelajari berbagai hal tentang desain
+          menggunakan Adobe Photoshop, CorelDRAW, Canva,
+          serta Blender dasar. Saya terus belajar untuk
+          mengembangkan kemampuan dan kreativitas dalam
+          menghasilkan karya visual.
+        </p>
+
+        <div class="about-info">
+          <div class="info-item">
+            <small>NAME</small>
+            <strong>Can Bui</strong>
+          </div>
+          <div class="info-item">
+            <small>LOCATION</small>
+            <strong>Singkawang</strong>
+          </div>
+          <div class="info-item">
+            <small>EDUCATION</small>
+            <strong>SMK Asoka</strong>
+          </div>
+          <div class="info-item">
+            <small>MAJOR</small>
+            <strong>Visual Design / DKV</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-label">02 / SKILLS & TOOLS</div>
+    <h2 class="section-title">What I can do.</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-number">01</div>
+        <h3>Graphic Design</h3>
+        <p>Visual communication</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-number">02</div>
+        <h3>Packaging</h3>
+        <p>Product visual design</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-number">03</div>
+        <h3>Illustration</h3>
+        <p>Creative visual ideas</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-number">04</div>
+        <h3>3D Design</h3>
+        <p>Basic 3D exploration</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:50px;font-family:'Space Grotesk'">
+      Tools & Software
+    </h3>
+
+    <div class="tools">
+      <span class="tool">Adobe Photoshop</span>
+      <span class="tool">CorelDRAW</span>
+      <span class="tool">Canva</span>
+      <span class="tool">Blender Basic</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="works">
+  <div class="container">
+    <div class="section-label">03 / SELECTED WORKS</div>
+
+    <div class="works-heading">
+      <h2 class="section-title">Things I've<br>created.</h2>
+      <p>
+        Kumpulan karya desain yang saya buat selama
+        proses belajar dan mengembangkan kreativitas.
+      </p>
+    </div>
+
+    <div class="works-grid">
+
+      <article class="work-card">
+        <div class="work-art">
+          <img src="images/sticker.jpg" alt="Sticker Design">
+        </div>
+        <div class="work-info">
+          <h3>Sticker Design</h3>
+          <p>Desain stiker kreatif dan ilustratif.</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-art">
+          <img src="images/packaging.jpg" alt="Packaging Design">
+        </div>
+        <div class="work-info">
+          <h3>Packaging Design</h3>
+          <p>Desain kemasan dan mockup produk.</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-art">
+          <img src="images/jersey.jpg" alt="Jersey Design">
+        </div>
+        <div class="work-info">
+          <h3>Jersey Design</h3>
+          <p>Desain jersey olahraga.</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-art">
+          <img src="images/greeting.jpg" alt="Greeting Design">
+        </div>
+        <div class="work-info">
+          <h3>Greeting Design</h3>
+          <p>Desain ucapan berbagai perayaan.</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-art">
+          <img src="images/promotional.jpg" alt="Promotional Design">
+        </div>
+        <div class="work-info">
+          <h3>Promotional Design</h3>
+          <p>Desain iklan produk dan layanan.</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-art">
+          <img src="images/certificate.jpg" alt="Certificate Design">
+        </div>
+        <div class="work-info">
+          <h3>Certificate Design</h3>
+          <p>Desain sertifikat.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-label">04 / EXPERIENCE</div>
+    <h2 class="section-title">My journey.</h2>
+
+    <div class="experience-box">
+      <div>
+        <span class="experience-tag">COMPLETED</span>
+        <h3>Teknik Graphia</h3>
+        <p>Praktik Kerja Lapangan (PKL)</p>
+      </div>
+
+      <div>
+        <p>
+          Saya telah menyelesaikan Praktik Kerja Lapangan
+          selama tiga bulan di Teknik Graphia. Pengalaman
+          ini memberikan kesempatan untuk mengenal
+          lingkungan kerja dan memperoleh pengalaman
+          dalam bidang desain.
+        </p>
+        <p style="margin-top:15px">Duration: 3 Months</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-label">05 / CONTACT</div>
+    <h2>Let's create<br>something great.</h2>
+
+    <p>
+      Terima kasih telah mengunjungi portofolio saya.
+      Silakan hubungi saya melalui kontak berikut.
+    </p>
+
+    <div class="contact-links">
+      <a href="https://wa.me/6281256997294" target="_blank">WhatsApp ↗</a>
+      <a href="mailto:canbui2695@gmail.com">Email ↗</a>
+      <a href="https://instagram.com/foxcycc" target="_blank">Instagram ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <strong>CAN BUI.</strong>
+    <span>© 2026 Personal Portfolio. All rights reserved.</span>
+    <span>Designed with creativity.</span>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+
+function closeMenu() {
+  document.getElementById("navLinks").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
